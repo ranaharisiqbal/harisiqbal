@@ -1,7 +1,23 @@
-import type { NextConfig } from "next";
+// import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
+// const nextConfig: NextConfig = {
+ 
+// };
+
+// export default nextConfig;
+
+
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source: "/meetings",
+        destination: "https://cal.com/ranaharisiqbal/15min",
+        permanent: false, // use true if you never plan to change it
+      },
+    ];
+  },
 };
 
-export default nextConfig;
+module.exports = nextConfig;
